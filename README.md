@@ -1,20 +1,23 @@
-# Utilities for deep learning algorithms
+# Deep learning notebooks and data
 
-Ill be posting a lot of different nets implemented in tensorflow. They are divided into two sets, one for text applications and the other for vision applications. 
+My early TensorFlow experiments start with handwritten digits. The two vision notebooks use the same training and validation files, so you can follow what changes when batch normalization enters the network.
 
-## Folder info.
+## Notebook guide
 
-1. vision_apps : Code for image datasets (MNIST, etc)
-2. text_apps : Code for lang. corpuses 
-3. basic_tutes : Tensoflow basics 
-4. re_inforce : Code for reinforcement learning. (It includes OpenGym)
+| Notebook | What to look for |
+| --- | --- |
+| [Multilayer perceptron](vision_apps/MLP.ipynb) | Follow a batch from CSV input through the hidden layers to the output logits and saved checkpoint. |
+| [Batch normalization](vision_apps/Batch%20Normalization.ipynb) | Compare the two ways of defining the network. Choose one per session to avoid reusing variable names. |
+| [FrozenLake](re_inforce/Value%2CPolicy%20Iteration%20.ipynb) | The loop samples random actions for 100 episodes. Value and policy iteration are still open exercises. |
 
-## Why so much importance to deep learning?
+## Revisit the experiments
 
-![](https://raw.githubusercontent.com/y12uc231/deep_learning_utils/master/nips.png)
+Open each notebook in Jupyter with its own folder as the working directory. Both vision notebooks read the [digit CSVs](vision_apps/data/mnist_example/) and write to [trained_models](vision_apps/trained_models/). Use a copy if you want to preserve the saved checkpoints.
 
-Picture is worth a million words.
+The vision examples use TensorFlow 1.x graph APIs such as `tf.placeholder` and `tf.Session`, plus NumPy, pandas and tqdm. The reinforcement learning notebook uses NumPy, Matplotlib and the older Gym `FrozenLake-v0` environment with a four-value `step` result. Port these calls before using a modern environment.
 
-## Important info 
+The [text samples](text_apps/data/embed_data/) include training and validation splits. The [original word2vec archive](https://code.google.com/archive/p/word2vec/) is a separate resource for pretrained Google News vectors.
 
-1. Pre-trained word2vecs : https://code.google.com/archive/p/word2vec/ : Google word-to-vecs on Google news , billions of words 
+## Why all the interest in deep learning?
+
+![Frequency of the word “deep” in NIPS papers from 1987 to 2015](nips.png)
